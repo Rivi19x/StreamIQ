@@ -122,7 +122,7 @@ def render_home() -> None:
     r1_col1, r1_col2 = st.columns(2)
     with r1_col1:
         render_module_card(
-            icon="•",
+            icon="",
             title="Executive Command Center",
             subtitle="High-level platform health & growth tracking",
             description="Executive-ready performance dashboard tracking platform scale, streaming volume, and audience return rates:",
@@ -136,7 +136,7 @@ def render_home() -> None:
 
     with r1_col2:
         render_module_card(
-            icon="•",
+            icon="",
             title="Retention & Cohort Analysis",
             subtitle="Cohort decay curves & habituation matrices",
             description="Subscriber habituation and churn tracking evaluated with rigorous observation window rules:",
@@ -153,7 +153,7 @@ def render_home() -> None:
     r2_col1, r2_col2 = st.columns(2)
     with r2_col1:
         render_module_card(
-            icon="•",
+            icon="",
             title="User Behaviour Analytics",
             subtitle="Engagement, content affinity & user tiers",
             description="Deep behavioral breakdown of audience streaming patterns, catalog affinity, and tier distributions:",
@@ -167,7 +167,7 @@ def render_home() -> None:
 
     with r2_col2:
         render_module_card(
-            icon="•",
+            icon="",
             title="A/B Testing Lab",
             subtitle="Scientific experimentation & rollout governance",
             description="Statistically grounded experimentation framework protecting platform user experience:",
@@ -184,7 +184,7 @@ def render_home() -> None:
     r3_col1, r3_col2 = st.columns(2)
     with r3_col1:
         render_module_card(
-            icon="•",
+            icon="",
             title="Funnel Analysis",
             subtitle="Multi-step user journey & drop-off diagnosis",
             description="Chronological conversion analysis pinpointing where users abandon the path to video playback:",
@@ -198,7 +198,7 @@ def render_home() -> None:
 
     with r3_col2:
         render_module_card(
-            icon="•",
+            icon="",
             title="Business Recommendations",
             subtitle="Evidence-backed roadmaps & executive briefing export",
             description="Synthesizes raw behavioral metrics into prioritized, high-leverage product initiatives:",
