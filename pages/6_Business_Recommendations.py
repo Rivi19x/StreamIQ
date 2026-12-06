@@ -22,7 +22,29 @@ from src.ui_helpers import (
 st.set_page_config(page_title="Business Recommendations — StreamIQ", page_icon="📋", layout="wide")
 apply_custom_css()
 ensure_database_ready()
-render_theme_selector()
+active_theme = render_theme_selector()
+alert_body_css = (
+    """
+    .stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"] p,
+    .stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"] li,
+    .stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"] span {
+        color: #334155 !important;
+    }
+    """
+    if active_theme == "dark"
+    else ""
+)
+st.markdown(
+    f"""
+    <style>
+    .stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"] strong {{
+        color: #26334D !important;
+    }}
+    {alert_body_css}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 # Top Brand Bar
 render_top_navbar(

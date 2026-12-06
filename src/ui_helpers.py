@@ -106,9 +106,6 @@ def apply_custom_css() -> None:
     --sidebar-input-bg: #2A0513;
     --sidebar-input-border: #7C1B41;
     --sidebar-input-text: #FFFFFF;
-    --sidebar-user-bg: #2A0513;
-    --sidebar-user-border: #7C1B41;
-    --sidebar-avatar-bg: #4A0D25;
     --sidebar-btn-bg: #2A0513;
     --sidebar-btn-border: #7C1B41;
     --sidebar-btn-text: #FFFFFF;
@@ -177,9 +174,6 @@ def apply_custom_css() -> None:
     --sidebar-input-bg: #FFFFFF;
     --sidebar-input-border: #DCE3EC;
     --sidebar-input-text: #26334D;
-    --sidebar-user-bg: #FFFFFF;
-    --sidebar-user-border: #DCE3EC;
-    --sidebar-avatar-bg: #DCE5F0;
     --sidebar-btn-bg: #FFFFFF;
     --sidebar-btn-border: #DCE3EC;
     --sidebar-btn-text: #26334D;
@@ -518,64 +512,6 @@ button.eczjsme1:hover *,
 button[class*="stSidebarNavViewButton"]:hover * {{
     color: var(--sidebar-view-more-hover-text) !important;
     fill: var(--sidebar-view-more-hover-text) !important;
-}}
-
-/* Sidebar User Profile Card (Replacement for non-functional utility icons) */
-.sidebar-user-card {{
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    padding: 10px 12px !important;
-    margin-top: 24px !important;
-    background: var(--sidebar-user-bg) !important;
-    border: 1px solid var(--sidebar-user-border) !important;
-    border-radius: 10px !important;
-    box-sizing: border-box !important;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
-}}
-
-.sidebar-user-avatar {{
-    width: 32px !important;
-    height: 32px !important;
-    border-radius: 50% !important;
-    background: var(--sidebar-avatar-bg) !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    font-size: 1rem !important;
-    flex-shrink: 0 !important;
-}}
-
-.sidebar-user-details {{
-    display: flex !important;
-    flex-direction: column !important;
-    overflow: hidden !important;
-}}
-
-.sidebar-user-name {{
-    font-size: 0.84rem !important;
-    font-weight: 700 !important;
-    color: var(--sidebar-title) !important;
-    line-height: 1.2 !important;
-}}
-
-.sidebar-user-role {{
-    font-size: 0.72rem !important;
-    font-weight: 500 !important;
-    color: var(--sidebar-label) !important;
-    display: flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-    margin-top: 2px !important;
-    opacity: 0.85 !important;
-}}
-
-.sidebar-user-dot {{
-    width: 6px !important;
-    height: 6px !important;
-    border-radius: 50% !important;
-    background-color: #10B981 !important;
-    display: inline-block !important;
 }}
 
 /* Streamlit Column Flex Stretch & Overflow Visible for Unclipped Tooltips */
@@ -2068,22 +2004,6 @@ def render_table_footer_controls(records_count: int = 7) -> None:
     return None
 
 
-def render_sidebar_footer() -> None:
-    """Render authentic user session card with 👤 avatar at base of sidebar."""
-    user_name = st.session_state.get("user_profile_name", "Product Analyst")
-    escaped_user = html.escape(str(user_name))
-    dock_html = (
-        f'<div class="sidebar-user-card">'
-        f'<div class="sidebar-user-avatar">👤</div>'
-        f'<div class="sidebar-user-details">'
-        f'<div class="sidebar-user-name">{escaped_user}</div>'
-        f'<div class="sidebar-user-role"><span class="sidebar-user-dot"></span>Active Workspace</div>'
-        f'</div>'
-        f'</div>'
-    )
-    st.sidebar.markdown(dock_html, unsafe_allow_html=True)
-
-
 def render_blue_feature_card(
     title: str,
     categories: list[dict[str, str | int | float]],
@@ -2169,9 +2089,11 @@ def render_module_card(icon: str, title: str, subtitle: str, description: str, b
         f'<div class="module-card">'
         f'<div>'
         f'<div class="module-header">'
-        f'<div class="module-icon">{icon}</div>'
         f'<div>'
-        f'<h3 class="module-title">{escaped_title}</h3>'
+        f'<h3 class="module-title" style="display:flex; align-items:center; gap:8px;">'
+        f'<span aria-hidden="true" style="color:var(--text-muted); font-size:0.85em; line-height:1; flex-shrink:0;">&bull;</span>'
+        f'<span>{escaped_title}</span>'
+        f'</h3>'
         f'<span style="font-size: 0.8rem; color: var(--text-subtext);">{escaped_subtitle}</span>'
         f'</div>'
         f'</div>'

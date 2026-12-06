@@ -24,7 +24,6 @@ from src.ui_helpers import (
     render_blue_feature_card,
     render_hero_header,
     render_kpi_card,
-    render_sidebar_footer,
     render_simulated_data_badge,
     render_theme_selector,
     render_top_navbar,
@@ -62,9 +61,6 @@ date_range = st.sidebar.date_input("Date Range", value=(min_date, max_date), min
 sel_channel = st.sidebar.selectbox("Acquisition Channel", channels)
 sel_plan = st.sidebar.selectbox("Subscription Plan", plans)
 sel_genre = st.sidebar.selectbox("Content Genre", genres)
-
-# Render Zapan bottom toolbar dock in sidebar
-render_sidebar_footer()
 
 start_date_str = date_range[0].isoformat() if len(date_range) > 0 else None
 end_date_str = date_range[1].isoformat() if len(date_range) > 1 else None
